@@ -7,18 +7,53 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		3A3826692FE6D3D200AB274E /* BreedPickApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A3826682FE6D3D200AB274E /* BreedPickApp.swift */; };
-		3A38266B2FE6D3D200AB274E /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A38266A2FE6D3D200AB274E /* ContentView.swift */; };
 		3A38266D2FE6D3D300AB274E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3A38266C2FE6D3D300AB274E /* Assets.xcassets */; };
 		3A3826702FE6D3D300AB274E /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3A38266F2FE6D3D300AB274E /* Preview Assets.xcassets */; };
+		BB0000000000000000000001 /* AppViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000001 /* AppViewModel.swift */; };
+		BB0000000000000000000002 /* BreedDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000002 /* BreedDatabase.swift */; };
+		BB0000000000000000000003 /* BreedPickApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000003 /* BreedPickApp.swift */; };
+		BB0000000000000000000004 /* BreedsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000004 /* BreedsViews.swift */; };
+		BB0000000000000000000005 /* CompareViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000005 /* CompareViews.swift */; };
+		BB0000000000000000000006 /* DesignComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000006 /* DesignComponents.swift */; };
+		BB0000000000000000000007 /* GoalsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000007 /* GoalsViews.swift */; };
+		BB0000000000000000000008 /* LaunchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000008 /* LaunchView.swift */; };
+		BB0000000000000000000009 /* MatchEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000009 /* MatchEngine.swift */; };
+		BB0000000000000000000010 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000010 /* Models.swift */; };
+		BB0000000000000000000011 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000011 /* NotificationManager.swift */; };
+		BB0000000000000000000012 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000012 /* OnboardingView.swift */; };
+		BB0000000000000000000013 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000013 /* Persistence.swift */; };
+		BB0000000000000000000014 /* ReportsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000014 /* ReportsViews.swift */; };
+		BB0000000000000000000015 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000015 /* RootView.swift */; };
+		BB0000000000000000000016 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000016 /* SettingsView.swift */; };
+		BB0000000000000000000017 /* ShortlistViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000017 /* ShortlistViews.swift */; };
+		BB0000000000000000000018 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000018 /* Theme.swift */; };
+		BB0000000000000000000019 /* UtilityViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000019 /* UtilityViews.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		3A3826652FE6D3D200AB274E /* BreedPick.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BreedPick.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		3A3826682FE6D3D200AB274E /* BreedPickApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreedPickApp.swift; sourceTree = "<group>"; };
-		3A38266A2FE6D3D200AB274E /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		3A38266C2FE6D3D300AB274E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		3A38266F2FE6D3D300AB274E /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		3A3826772FE6D3E000AB274E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		AA0000000000000000000001 /* AppViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppViewModel.swift; sourceTree = "<group>"; };
+		AA0000000000000000000002 /* BreedDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreedDatabase.swift; sourceTree = "<group>"; };
+		AA0000000000000000000003 /* BreedPickApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreedPickApp.swift; sourceTree = "<group>"; };
+		AA0000000000000000000004 /* BreedsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreedsViews.swift; sourceTree = "<group>"; };
+		AA0000000000000000000005 /* CompareViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompareViews.swift; sourceTree = "<group>"; };
+		AA0000000000000000000006 /* DesignComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignComponents.swift; sourceTree = "<group>"; };
+		AA0000000000000000000007 /* GoalsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalsViews.swift; sourceTree = "<group>"; };
+		AA0000000000000000000008 /* LaunchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000009 /* MatchEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchEngine.swift; sourceTree = "<group>"; };
+		AA0000000000000000000010 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		AA0000000000000000000011 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		AA0000000000000000000012 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000013 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
+		AA0000000000000000000014 /* ReportsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportsViews.swift; sourceTree = "<group>"; };
+		AA0000000000000000000015 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000016 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000017 /* ShortlistViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortlistViews.swift; sourceTree = "<group>"; };
+		AA0000000000000000000018 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		AA0000000000000000000019 /* UtilityViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UtilityViews.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -51,9 +86,27 @@
 		3A3826672FE6D3D200AB274E /* BreedPick */ = {
 			isa = PBXGroup;
 			children = (
-				3A3826682FE6D3D200AB274E /* BreedPickApp.swift */,
-				3A38266A2FE6D3D200AB274E /* ContentView.swift */,
+				AA0000000000000000000003 /* BreedPickApp.swift */,
+				AA0000000000000000000015 /* RootView.swift */,
+				AA0000000000000000000008 /* LaunchView.swift */,
+				AA0000000000000000000012 /* OnboardingView.swift */,
+				AA0000000000000000000018 /* Theme.swift */,
+				AA0000000000000000000006 /* DesignComponents.swift */,
+				AA0000000000000000000019 /* UtilityViews.swift */,
+				AA0000000000000000000010 /* Models.swift */,
+				AA0000000000000000000002 /* BreedDatabase.swift */,
+				AA0000000000000000000013 /* Persistence.swift */,
+				AA0000000000000000000009 /* MatchEngine.swift */,
+				AA0000000000000000000011 /* NotificationManager.swift */,
+				AA0000000000000000000001 /* AppViewModel.swift */,
+				AA0000000000000000000007 /* GoalsViews.swift */,
+				AA0000000000000000000004 /* BreedsViews.swift */,
+				AA0000000000000000000005 /* CompareViews.swift */,
+				AA0000000000000000000017 /* ShortlistViews.swift */,
+				AA0000000000000000000014 /* ReportsViews.swift */,
+				AA0000000000000000000016 /* SettingsView.swift */,
 				3A38266C2FE6D3D300AB274E /* Assets.xcassets */,
+				3A3826772FE6D3E000AB274E /* Info.plist */,
 				3A38266E2FE6D3D300AB274E /* Preview Content */,
 			);
 			path = BreedPick;
@@ -137,8 +190,25 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3A38266B2FE6D3D200AB274E /* ContentView.swift in Sources */,
-				3A3826692FE6D3D200AB274E /* BreedPickApp.swift in Sources */,
+				BB0000000000000000000010 /* Models.swift in Sources */,
+				BB0000000000000000000018 /* Theme.swift in Sources */,
+				BB0000000000000000000002 /* BreedDatabase.swift in Sources */,
+				BB0000000000000000000009 /* MatchEngine.swift in Sources */,
+				BB0000000000000000000013 /* Persistence.swift in Sources */,
+				BB0000000000000000000011 /* NotificationManager.swift in Sources */,
+				BB0000000000000000000001 /* AppViewModel.swift in Sources */,
+				BB0000000000000000000006 /* DesignComponents.swift in Sources */,
+				BB0000000000000000000019 /* UtilityViews.swift in Sources */,
+				BB0000000000000000000008 /* LaunchView.swift in Sources */,
+				BB0000000000000000000012 /* OnboardingView.swift in Sources */,
+				BB0000000000000000000015 /* RootView.swift in Sources */,
+				BB0000000000000000000003 /* BreedPickApp.swift in Sources */,
+				BB0000000000000000000007 /* GoalsViews.swift in Sources */,
+				BB0000000000000000000004 /* BreedsViews.swift in Sources */,
+				BB0000000000000000000005 /* CompareViews.swift in Sources */,
+				BB0000000000000000000017 /* ShortlistViews.swift in Sources */,
+				BB0000000000000000000014 /* ReportsViews.swift in Sources */,
+				BB0000000000000000000016 /* SettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -195,7 +265,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.5;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -249,7 +319,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.5;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -265,10 +335,13 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGNING_ALLOWED = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"BreedPick/Preview Content\"";
+				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BreedPick/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -293,10 +366,13 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGNING_ALLOWED = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"BreedPick/Preview Content\"";
+				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BreedPick/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
