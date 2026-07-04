@@ -3,12 +3,21 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 55;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		3A38266D2FE6D3D300AB274E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3A38266C2FE6D3D300AB274E /* Assets.xcassets */; };
 		3A3826702FE6D3D300AB274E /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3A38266F2FE6D3D300AB274E /* Preview Assets.xcassets */; };
+		8F4E075C2FF93D0100703C4A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4E075B2FF93D0100703C4A /* AppDelegate.swift */; };
+		8F4E075F2FF93F8200703C4A /* Balk.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4E075E2FF93F8200703C4A /* Balk.swift */; };
+		8F4E07622FF93FBB00703C4A /* AppsFlyerLib in Frameworks */ = {isa = PBXBuildFile; productRef = 8F4E07612FF93FBB00703C4A /* AppsFlyerLib */; };
+		8F4E07652FF93FD800703C4A /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8F4E07642FF93FD800703C4A /* FirebaseCore */; };
+		8F4E07672FF93FD800703C4A /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 8F4E07662FF93FD800703C4A /* FirebaseMessaging */; };
+		8F4E076A2FF93FEA00703C4A /* ConfettiSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 8F4E07692FF93FEA00703C4A /* ConfettiSwiftUI */; };
+		8F4E07DF2FF9426B00703C4A /* ApplicationSerExt.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8F4E07D82FF9426B00703C4A /* ApplicationSerExt.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8F4E07E72FF9427E00703C4A /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 8F4E07E62FF9427E00703C4A /* FirebaseMessaging */; };
+		8F4E07E92FF9434D00703C4A /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8F4E07E82FF9434D00703C4A /* GoogleService-Info.plist */; };
 		BB0000000000000000000001 /* AppViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000001 /* AppViewModel.swift */; };
 		BB0000000000000000000002 /* BreedDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000002 /* BreedDatabase.swift */; };
 		BB0000000000000000000003 /* BreedPickApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000003 /* BreedPickApp.swift */; };
@@ -30,12 +39,41 @@
 		BB0000000000000000000019 /* UtilityViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000019 /* UtilityViews.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		8F4E07DD2FF9426B00703C4A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3A38265D2FE6D3D200AB274E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8F4E07D72FF9426B00703C4A;
+			remoteInfo = ApplicationSerExt;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8F4E07E42FF9426B00703C4A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8F4E07DF2FF9426B00703C4A /* ApplicationSerExt.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		3A0989C52FEE6CC100C66CC3 /* codemagic.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = codemagic.yaml; sourceTree = "<group>"; };
 		3A3826652FE6D3D200AB274E /* BreedPick.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BreedPick.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3A38266C2FE6D3D300AB274E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		3A38266F2FE6D3D300AB274E /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		3A3826772FE6D3E000AB274E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8F4E075B2FF93D0100703C4A /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		8F4E075D2FF93D0E00703C4A /* BreedPick.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BreedPick.entitlements; sourceTree = "<group>"; };
+		8F4E075E2FF93F8200703C4A /* Balk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Balk.swift; sourceTree = "<group>"; };
+		8F4E07D82FF9426B00703C4A /* ApplicationSerExt.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ApplicationSerExt.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		8F4E07E82FF9434D00703C4A /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		AA0000000000000000000001 /* AppViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppViewModel.swift; sourceTree = "<group>"; };
 		AA0000000000000000000002 /* BreedDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreedDatabase.swift; sourceTree = "<group>"; };
 		AA0000000000000000000003 /* BreedPickApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreedPickApp.swift; sourceTree = "<group>"; };
@@ -57,11 +95,38 @@
 		AA0000000000000000000019 /* UtilityViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UtilityViews.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		8F4E07E02FF9426B00703C4A /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 8F4E07D72FF9426B00703C4A /* ApplicationSerExt */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		8F4E076B2FF9401C00703C4A /* Handlers */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Handlers; sourceTree = "<group>"; };
+		8F4E07D92FF9426B00703C4A /* ApplicationSerExt */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (8F4E07E02FF9426B00703C4A /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = ApplicationSerExt; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
 		3A3826622FE6D3D200AB274E /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8F4E07672FF93FD800703C4A /* FirebaseMessaging in Frameworks */,
+				8F4E07652FF93FD800703C4A /* FirebaseCore in Frameworks */,
+				8F4E076A2FF93FEA00703C4A /* ConfettiSwiftUI in Frameworks */,
+				8F4E07622FF93FBB00703C4A /* AppsFlyerLib in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F4E07D52FF9426B00703C4A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8F4E07E72FF9427E00703C4A /* FirebaseMessaging in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -73,6 +138,8 @@
 			children = (
 				3A0989C52FEE6CC100C66CC3 /* codemagic.yaml */,
 				3A3826672FE6D3D200AB274E /* BreedPick */,
+				8F4E07D92FF9426B00703C4A /* ApplicationSerExt */,
+				8F4E07E52FF9427E00703C4A /* Frameworks */,
 				3A3826662FE6D3D200AB274E /* Products */,
 			);
 			sourceTree = "<group>";
@@ -81,6 +148,7 @@
 			isa = PBXGroup;
 			children = (
 				3A3826652FE6D3D200AB274E /* BreedPick.app */,
+				8F4E07D82FF9426B00703C4A /* ApplicationSerExt.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -88,6 +156,10 @@
 		3A3826672FE6D3D200AB274E /* BreedPick */ = {
 			isa = PBXGroup;
 			children = (
+				8F4E076B2FF9401C00703C4A /* Handlers */,
+				8F4E075E2FF93F8200703C4A /* Balk.swift */,
+				8F4E075D2FF93D0E00703C4A /* BreedPick.entitlements */,
+				8F4E075B2FF93D0100703C4A /* AppDelegate.swift */,
 				AA0000000000000000000003 /* BreedPickApp.swift */,
 				AA0000000000000000000015 /* RootView.swift */,
 				AA0000000000000000000008 /* LaunchView.swift */,
@@ -100,6 +172,7 @@
 				AA0000000000000000000013 /* Persistence.swift */,
 				AA0000000000000000000009 /* MatchEngine.swift */,
 				AA0000000000000000000011 /* NotificationManager.swift */,
+				8F4E07E82FF9434D00703C4A /* GoogleService-Info.plist */,
 				AA0000000000000000000001 /* AppViewModel.swift */,
 				AA0000000000000000000007 /* GoalsViews.swift */,
 				AA0000000000000000000004 /* BreedsViews.swift */,
@@ -122,6 +195,13 @@
 			path = "Preview Content";
 			sourceTree = "<group>";
 		};
+		8F4E07E52FF9427E00703C4A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -132,15 +212,43 @@
 				3A3826612FE6D3D200AB274E /* Sources */,
 				3A3826622FE6D3D200AB274E /* Frameworks */,
 				3A3826632FE6D3D200AB274E /* Resources */,
+				8F4E07E42FF9426B00703C4A /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				8F4E07DE2FF9426B00703C4A /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				8F4E076B2FF9401C00703C4A /* Handlers */,
 			);
 			name = BreedPick;
 			productName = BreedPick;
 			productReference = 3A3826652FE6D3D200AB274E /* BreedPick.app */;
 			productType = "com.apple.product-type.application";
+		};
+		8F4E07D72FF9426B00703C4A /* ApplicationSerExt */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8F4E07E12FF9426B00703C4A /* Build configuration list for PBXNativeTarget "ApplicationSerExt" */;
+			buildPhases = (
+				8F4E07D42FF9426B00703C4A /* Sources */,
+				8F4E07D52FF9426B00703C4A /* Frameworks */,
+				8F4E07D62FF9426B00703C4A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				8F4E07D92FF9426B00703C4A /* ApplicationSerExt */,
+			);
+			name = ApplicationSerExt;
+			packageProductDependencies = (
+				8F4E07E62FF9427E00703C4A /* FirebaseMessaging */,
+			);
+			productName = ApplicationSerExt;
+			productReference = 8F4E07D82FF9426B00703C4A /* ApplicationSerExt.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -149,11 +257,14 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1340;
+				LastSwiftUpdateCheck = 1640;
 				LastUpgradeCheck = 1340;
 				TargetAttributes = {
 					3A3826642FE6D3D200AB274E = {
 						CreatedOnToolsVersion = 13.4.1;
+					};
+					8F4E07D72FF9426B00703C4A = {
+						CreatedOnToolsVersion = 16.4;
 					};
 				};
 			};
@@ -166,11 +277,17 @@
 				Base,
 			);
 			mainGroup = 3A38265C2FE6D3D200AB274E;
+			packageReferences = (
+				8F4E07602FF93FBB00703C4A /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */,
+				8F4E07632FF93FD800703C4A /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				8F4E07682FF93FEA00703C4A /* XCRemoteSwiftPackageReference "ConfettiSwiftUI" */,
+			);
 			productRefGroup = 3A3826662FE6D3D200AB274E /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				3A3826642FE6D3D200AB274E /* BreedPick */,
+				8F4E07D72FF9426B00703C4A /* ApplicationSerExt */,
 			);
 		};
 /* End PBXProject section */
@@ -180,8 +297,16 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8F4E07E92FF9434D00703C4A /* GoogleService-Info.plist in Resources */,
 				3A3826702FE6D3D300AB274E /* Preview Assets.xcassets in Resources */,
 				3A38266D2FE6D3D300AB274E /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F4E07D62FF9426B00703C4A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -200,12 +325,14 @@
 				BB0000000000000000000011 /* NotificationManager.swift in Sources */,
 				BB0000000000000000000001 /* AppViewModel.swift in Sources */,
 				BB0000000000000000000006 /* DesignComponents.swift in Sources */,
+				8F4E075C2FF93D0100703C4A /* AppDelegate.swift in Sources */,
 				BB0000000000000000000019 /* UtilityViews.swift in Sources */,
 				BB0000000000000000000008 /* LaunchView.swift in Sources */,
 				BB0000000000000000000012 /* OnboardingView.swift in Sources */,
 				BB0000000000000000000015 /* RootView.swift in Sources */,
 				BB0000000000000000000003 /* BreedPickApp.swift in Sources */,
 				BB0000000000000000000007 /* GoalsViews.swift in Sources */,
+				8F4E075F2FF93F8200703C4A /* Balk.swift in Sources */,
 				BB0000000000000000000004 /* BreedsViews.swift in Sources */,
 				BB0000000000000000000005 /* CompareViews.swift in Sources */,
 				BB0000000000000000000017 /* ShortlistViews.swift in Sources */,
@@ -214,7 +341,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8F4E07D42FF9426B00703C4A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8F4E07DE2FF9426B00703C4A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8F4E07D72FF9426B00703C4A /* ApplicationSerExt */;
+			targetProxy = 8F4E07DD2FF9426B00703C4A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		3A3826712FE6D3D300AB274E /* Debug */ = {
@@ -337,6 +479,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGN_ENTITLEMENTS = BreedPick/BreedPick.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"BreedPick/Preview Content\"";
@@ -344,6 +487,11 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BreedPick/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Breed Pick";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo to attach to a application.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Save report and breed images to your photo library.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Attach a photo to a breed rule-out note.";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Breed Pick uses tracking data to improve app functionality, enhance the user experience, analyze feature usage, and support ongoing updates and performance optimization. This information also helps maintain app reliability, stability, and security.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -353,9 +501,13 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.00.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.breedingpick.BreedPick;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -368,6 +520,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGN_ENTITLEMENTS = BreedPick/BreedPick.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"BreedPick/Preview Content\"";
@@ -375,6 +528,11 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BreedPick/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Breed Pick";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo to attach to a application.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Save report and breed images to your photo library.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Attach a photo to a breed rule-out note.";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Breed Pick uses tracking data to improve app functionality, enhance the user experience, analyze feature usage, and support ongoing updates and performance optimization. This information also helps maintain app reliability, stability, and security.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -384,9 +542,84 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.00.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.breedingpick.BreedPick;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8F4E07E22FF9426B00703C4A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ApplicationSerExt/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ApplicationSerExt;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.breedingpick.BreedPick.ApplicationSerExt;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8F4E07E32FF9426B00703C4A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ApplicationSerExt/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ApplicationSerExt;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.breedingpick.BreedPick.ApplicationSerExt;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -414,7 +647,71 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		8F4E07E12FF9426B00703C4A /* Build configuration list for PBXNativeTarget "ApplicationSerExt" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8F4E07E22FF9426B00703C4A /* Debug */,
+				8F4E07E32FF9426B00703C4A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		8F4E07602FF93FBB00703C4A /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AppsFlyerSDK/AppsFlyerFramework";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.18.0;
+			};
+		};
+		8F4E07632FF93FD800703C4A /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.15.0;
+			};
+		};
+		8F4E07682FF93FEA00703C4A /* XCRemoteSwiftPackageReference "ConfettiSwiftUI" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/simibac/ConfettiSwiftUI.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8F4E07612FF93FBB00703C4A /* AppsFlyerLib */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F4E07602FF93FBB00703C4A /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */;
+			productName = AppsFlyerLib;
+		};
+		8F4E07642FF93FD800703C4A /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F4E07632FF93FD800703C4A /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		8F4E07662FF93FD800703C4A /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F4E07632FF93FD800703C4A /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+		8F4E07692FF93FEA00703C4A /* ConfettiSwiftUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F4E07682FF93FEA00703C4A /* XCRemoteSwiftPackageReference "ConfettiSwiftUI" */;
+			productName = ConfettiSwiftUI;
+		};
+		8F4E07E62FF9427E00703C4A /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F4E07632FF93FD800703C4A /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 3A38265D2FE6D3D200AB274E /* Project object */;
 }

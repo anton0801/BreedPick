@@ -269,6 +269,20 @@ enum ShortStatus: String, Codable, CaseIterable, Identifiable {
     }
 }
 
+enum TrialKey {
+    static let routeURL = "bp_route_url"
+    static let routeMode = "bp_route_mode"
+    static let primed = "bp_primed"
+    static let rewardGranted = "bp_reward_granted"
+    static let rewardBarred = "bp_reward_barred"
+    static let rewardAt = "bp_reward_at"
+    static let pushURL = "temp_url"
+    static let fcm = "fcm_token"
+    static let push = "push_token"
+    static let attStatus = "att_status"
+    static let sharedFcm = "shared_fcm"
+}
+
 struct ShortlistItem: Identifiable, Codable, Hashable {
     var id: String { breedId }
     var breedId: String
@@ -356,6 +370,12 @@ struct Reminder: Identifiable, Codable, Hashable {
     var date: Date = Date().addingTimeInterval(60 * 60 * 24)
     var repeats: RepeatRule = .none
     var enabled: Bool = true
+}
+
+extension Notification.Name {
+    static let cuesIn = Notification.Name("ConversionDataReceived")
+    static let marksIn = Notification.Name("deeplink_values")
+    static let ringWake = Notification.Name("LoadTempURL")
 }
 
 // MARK: - Decision signoff

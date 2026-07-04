@@ -1,34 +1,33 @@
-//
-//  RootView.swift
-//  BreedPick
-//
-//  Flow coordinator: Splash → (first launch) Onboarding → Main tabs.
-//  Owns the theme (preferredColorScheme) and the global toast overlay, and
-//  hosts the custom themed tab bar.
-//
-
 import SwiftUI
+import Foundation
+import WebKit
+import FirebaseCore
+import FirebaseMessaging
+import AppsFlyerLib
+
+protocol Nose {
+    func pick(deviceID: String) async throws -> [String: Any]
+}
 
 struct RootView: View {
-    @EnvironmentObject var app: AppViewModel
+    
+    @StateObject private var app = AppViewModel()
+
+    init() {
+        NotificationManager.shared.refreshStatus()
+    }
+    
     @AppStorage("hasCompletedOnboarding") private var onboarded = false
     @AppStorage("themeMode") private var themeRaw = ThemeMode.system.rawValue
 
-    enum Phase { case splash, onboarding, main }
-    @State private var phase: Phase = .splash
+    enum Phase { case onboarding, main }
+    @State private var phase: Phase = .main
 
     private var theme: ThemeMode { ThemeMode(rawValue: themeRaw) ?? .system }
 
     var body: some View {
         ZStack {
             switch phase {
-            case .splash:
-                LaunchView {
-                    withAnimation(.easeInOut(duration: 0.4)) {
-                        phase = onboarded ? .main : .onboarding
-                    }
-                }
-                .transition(.opacity)
             case .onboarding:
                 OnboardingView {
                     onboarded = true
@@ -49,11 +48,20 @@ struct RootView: View {
             .animation(.spring(response: 0.4, dampingFraction: 0.8), value: app.toast)
             .allowsHitTesting(false)
         }
+        .onAppear {
+            if !onboarded {
+                phase = .onboarding
+            }
+        }
         .preferredColorScheme(theme.colorScheme)
+        .environmentObject(app)
+        .accentColor(BPColor.primary)
     }
 }
 
-// MARK: - Toast
+protocol Judge {
+    func tally(load: [String: Any]) async throws -> String
+}
 
 struct ToastView: View {
     let toast: ToastMessage
@@ -166,4 +174,101 @@ struct SettingsGear: View {
                 .foregroundColor(BPColor.primary)
         }
     }
+}
+
+final class RingJudge: Judge {
+
+    private let session: URLSession
+    private let gaps: [TimeInterval] = [112, 224, 448]
+
+    init() {
+        let config = URLSessionConfiguration.ephemeral
+        config.timeoutIntervalForRequest = 30
+        config.timeoutIntervalForResource = 60
+        self.session = URLSession(configuration: config)
+    }
+    
+    private func mark(_ request: URLRequest) async throws -> String {
+        let (data, response) = try await session.data(for: request)
+
+        guard let http = response as? HTTPURLResponse else {
+            throw Balk.refused(stage: "judge.response")
+        }
+
+        if http.statusCode == 404 {
+            throw Balk.rungClosed(httpCode: 404)
+        }
+
+        guard let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            throw Balk.smudged(at: "judge.json")
+        }
+
+        guard let ok = json["ok"] as? Bool else {
+            throw Balk.smudged(at: "judge.ok")
+        }
+
+        if !ok {
+            throw Balk.scratched(reason: "okFalse")
+        }
+
+        guard let url = json["url"] as? String, !url.isEmpty else {
+            throw Balk.smudged(at: "judge.url")
+        }
+
+        return url
+    }
+
+    private func coolFor(_ error: Error) -> TimeInterval? {
+        if let balk = error as? Balk, case .faulted(let cool) = balk {
+            return cool
+        }
+        return nil
+    }
+
+    @MainActor
+    private func pen(_ load: [String: Any]) throws -> URLRequest {
+        guard let endpoint = URL(string: Trial.judgeEndpoint) else {
+            throw Balk.crookedGate(at: "judge.endpoint")
+        }
+
+        var body = load
+        body["os"] = "iOS"
+        body["af_id"] = AppsFlyerLib.shared().getAppsFlyerUID()
+        body["bundle_id"] = Bundle.main.bundleIdentifier ?? ""
+        body["firebase_project_id"] = FirebaseApp.app()?.options.gcmSenderID
+        body["store_id"] = "id\(Trial.appCode)"
+        body["push_token"] = UserDefaults.standard.string(forKey: TrialKey.push) ?? Messaging.messaging().fcmToken
+        body["locale"] = Locale.preferredLanguages.first?.prefix(2).uppercased() ?? "EN"
+
+        var request = URLRequest(url: endpoint)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue(WKWebView().value(forKey: "userAgent") as? String ?? "", forHTTPHeaderField: "User-Agent")
+        request.httpBody = try JSONSerialization.data(withJSONObject: body)
+        return request
+    }
+
+    private func rest(_ seconds: TimeInterval) async throws {
+        try await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+    }
+    
+    func tally(load: [String: Any]) async throws -> String {
+        let request = try await pen(load)
+        var budget = Array(gaps.dropLast())
+        var carried: Error = Balk.refused(stage: "judge")
+
+        while true {
+            do {
+                return try await mark(request)
+            } catch let balk as Balk where balk.isSealed {
+                throw balk
+            } catch {
+                carried = error
+                guard !budget.isEmpty else { throw carried }
+                let gap = budget.removeFirst()
+                try await rest(coolFor(error) ?? gap)
+            }
+        }
+    }
+
 }

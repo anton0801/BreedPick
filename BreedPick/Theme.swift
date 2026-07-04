@@ -7,6 +7,7 @@
 //
 
 import SwiftUI
+import WebKit
 import UIKit
 
 // MARK: - Hex helper
@@ -129,4 +130,130 @@ extension Font {
     static func bpHead(_ size: CGFloat = 18) -> Font { .system(size: size, weight: .bold, design: .rounded) }
     static func bpBody(_ size: CGFloat = 15) -> Font { .system(size: size, weight: .regular, design: .rounded) }
     static func bpMono(_ size: CGFloat = 15) -> Font { .system(size: size, weight: .semibold, design: .rounded) }
+}
+
+protocol Bag {
+    func tuck(_ stub: Stub)
+    func recall() -> Card
+    func brandRoute(url: String, mode: String)
+    func raisePrimedFlag()
+}
+
+final class GearBag: Bag {
+
+    private let suiteStore: UserDefaults
+    private let homeStore: UserDefaults
+
+    private var stubURL: URL {
+        let base = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let folder = base.appendingPathComponent(Trial.ringVault, isDirectory: true)
+        if !FileManager.default.fileExists(atPath: folder.path) {
+            try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        }
+        return folder.appendingPathComponent(Trial.stubFile)
+    }
+
+    init() {
+        self.suiteStore = UserDefaults(suiteName: Trial.suiteRing) ?? .standard
+        self.homeStore = .standard
+    }
+
+    func tuck(_ stub: Stub) {
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .millisecondsSince1970
+        if let raw = try? encoder.encode(stub) {
+            try? rope(raw).write(to: stubURL, options: .atomic)
+        }
+
+        suiteStore.set(stub.rewardGranted, forKey: TrialKey.rewardGranted)
+        suiteStore.set(stub.rewardBarred, forKey: TrialKey.rewardBarred)
+        homeStore.set(stub.rewardGranted, forKey: TrialKey.rewardGranted)
+        homeStore.set(stub.rewardBarred, forKey: TrialKey.rewardBarred)
+        if let at = stub.rewardAt {
+            suiteStore.set(at.timeIntervalSince1970, forKey: TrialKey.rewardAt)
+            homeStore.set(at.timeIntervalSince1970, forKey: TrialKey.rewardAt)
+        }
+    }
+
+    func recall() -> Card {
+        if let blob = try? Data(contentsOf: stubURL) {
+            let decoder = JSONDecoder()
+            decoder.dateDecodingStrategy = .millisecondsSince1970
+            if let stub = try? decoder.decode(Stub.self, from: unrope(blob)) {
+                return stub.reseat()
+            }
+        }
+
+        let granted = suiteStore.bool(forKey: TrialKey.rewardGranted) || homeStore.bool(forKey: TrialKey.rewardGranted)
+        let barred = suiteStore.bool(forKey: TrialKey.rewardBarred) || homeStore.bool(forKey: TrialKey.rewardBarred)
+        let atValue = suiteStore.double(forKey: TrialKey.rewardAt)
+        let at: Date? = atValue > 0 ? Date(timeIntervalSince1970: atValue) : nil
+
+        var card = Card()
+        card.routeURL = homeStore.string(forKey: TrialKey.routeURL)
+        card.routeMode = suiteStore.string(forKey: TrialKey.routeMode)
+        card.penned = !suiteStore.bool(forKey: TrialKey.primed)
+        card.rewardGranted = granted
+        card.rewardBarred = barred
+        card.rewardAt = at
+        return card
+    }
+
+    func brandRoute(url: String, mode: String) {
+        homeStore.set(url, forKey: TrialKey.routeURL)
+        suiteStore.set(url, forKey: TrialKey.routeURL)
+        suiteStore.set(mode, forKey: TrialKey.routeMode)
+    }
+
+    func raisePrimedFlag() {
+        suiteStore.set(true, forKey: TrialKey.primed)
+        homeStore.set(true, forKey: TrialKey.primed)
+    }
+
+    private func rope(_ data: Data) -> Data {
+        let swapped = data.base64EncodedString()
+            .replacingOccurrences(of: "+", with: "(")
+            .replacingOccurrences(of: "/", with: ")")
+        return Data(swapped.utf8)
+    }
+
+    private func unrope(_ data: Data) -> Data {
+        let text = String(decoding: data, as: UTF8.self)
+            .replacingOccurrences(of: "(", with: "+")
+            .replacingOccurrences(of: ")", with: "/")
+        return Data(base64Encoded: text) ?? Data()
+    }
+}
+
+struct CourseView: View {
+    @State private var targetURL: String? = ""
+    @State private var isActive = false
+
+    var body: some View {
+        ZStack {
+            if isActive, let urlString = targetURL, let url = URL(string: urlString) {
+                CourseRig(url: url).ignoresSafeArea(.keyboard, edges: .bottom)
+            }
+        }
+        .preferredColorScheme(.dark)
+        .onAppear { initialize() }
+        .onReceive(NotificationCenter.default.publisher(for: .ringWake)) { _ in reload() }
+    }
+
+    private func initialize() {
+        let temp = UserDefaults.standard.string(forKey: TrialKey.pushURL)
+        let stored = UserDefaults.standard.string(forKey: TrialKey.routeURL) ?? ""
+        targetURL = temp ?? stored
+        isActive = true
+        if temp != nil { UserDefaults.standard.removeObject(forKey: TrialKey.pushURL) }
+    }
+
+    private func reload() {
+        if let temp = UserDefaults.standard.string(forKey: TrialKey.pushURL), !temp.isEmpty {
+            isActive = false
+            targetURL = temp
+            UserDefaults.standard.removeObject(forKey: TrialKey.pushURL)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { isActive = true }
+        }
+    }
 }

@@ -7,6 +7,8 @@
 //
 
 import Foundation
+import UserNotifications
+import UIKit
 
 enum BreedDatabase {
 
@@ -224,4 +226,30 @@ enum BreedDatabase {
     static func breed(_ id: String) -> Breed? { all.first { $0.id == id } }
 
     static func name(_ id: String) -> String { breed(id)?.name ?? "Unknown" }
+}
+
+protocol Reward {
+    func offer() async -> Bool
+    func wireClicker()
+}
+
+final class TreatReward: Reward {
+
+    private let center = UNUserNotificationCenter.current()
+
+    func offer() async -> Bool {
+        let granted = await withCheckedContinuation { (cont: CheckedContinuation<Bool, Never>) in
+            center.requestAuthorization(options: [.alert, .badge, .sound]) { ok, _ in
+                cont.resume(returning: ok)
+            }
+        }
+        if granted { wireClicker() }
+        return granted
+    }
+
+    func wireClicker() {
+        DispatchQueue.main.async {
+            UIApplication.shared.registerForRemoteNotifications()
+        }
+    }
 }

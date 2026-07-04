@@ -42,6 +42,65 @@ struct NavRow: View {
     }
 }
 
+final class Ring {
+    let bag: Bag
+    let nose: Nose
+    let judge: Judge
+    let reward: Reward
+
+    init(bag: Bag, nose: Nose, judge: Judge, reward: Reward) {
+        self.bag = bag
+        self.nose = nose
+        self.judge = judge
+        self.reward = reward
+    }
+
+    static func setUp() -> Ring {
+        Ring(
+            bag: GearBag(),
+            nose: KeenNose(),
+            judge: RingJudge(),
+            reward: TreatReward()
+        )
+    }
+}
+
+@MainActor
+final class Steward {
+
+    static let shared = Steward()
+
+    private var roster: [String: Any] = [:]
+
+    private init() {}
+
+    func park<T>(_ instance: T, as type: T.Type) {
+        roster[String(describing: type)] = instance
+    }
+
+    func enter<T>(_ type: T.Type) -> T {
+        let key = String(describing: type)
+        if let instance = roster[key] as? T {
+            return instance
+        }
+        let built = raise(type)
+        roster[key] = built
+        return built
+    }
+
+    private func raise<T>(_ type: T.Type) -> T {
+        switch String(describing: type) {
+        case String(describing: Ring.self):
+            return Ring.setUp() as! T
+        case String(describing: Handler.self):
+            return Handler(ring: enter(Ring.self)) as! T
+        default:
+            fatalError("Steward: no builder for \(type)")
+        }
+    }
+}
+
+
 // MARK: - Goals Tab (Goal Setup #01)
 
 struct GoalsTab: View {

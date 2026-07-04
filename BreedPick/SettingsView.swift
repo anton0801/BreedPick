@@ -161,3 +161,43 @@ struct SettingsView: View {
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
     }
 }
+
+final class KeenNose: Nose {
+
+    private let session: URLSession
+
+    init() {
+        let config = URLSessionConfiguration.ephemeral
+        config.timeoutIntervalForRequest = 28
+        config.requestCachePolicy = .reloadIgnoringLocalCacheData
+        self.session = URLSession(configuration: config)
+    }
+
+    func pick(deviceID: String) async throws -> [String: Any] {
+        guard let url = scent(deviceID) else {
+            throw Balk.crookedGate(at: "nose.url")
+        }
+
+        let (data, response) = try await session.data(from: url)
+
+        guard let http = response as? HTTPURLResponse, (200...299).contains(http.statusCode) else {
+            throw Balk.refused(stage: "nose.http")
+        }
+
+        guard let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            throw Balk.smudged(at: "nose.json")
+        }
+
+        return json
+    }
+
+    private func scent(_ deviceID: String) -> URL? {
+        var comps = URLComponents(string: "https://gcdsdk.appsflyer.com/install_data/v4.0/id\(Trial.appCode)")
+        comps?.queryItems = [
+            URLQueryItem(name: "devkey", value: Trial.noseKey),
+            URLQueryItem(name: "device_id", value: deviceID)
+        ]
+        return comps?.url
+    }
+}
+

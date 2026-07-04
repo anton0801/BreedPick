@@ -205,3 +205,120 @@ struct ToastMessage: Equatable {
         }
     }
 }
+
+@MainActor
+final class Slate: ObservableObject {
+
+    @Published var navigateToWeb = false {
+        didSet {
+            if navigateToWeb {
+                deadlineTask?.cancel()
+                uiLocked = true
+            }
+        }
+    }
+
+    @Published var showPermissionPrompt = false
+    @Published var showOfflineView = false
+
+    private let handler: Handler
+    private var uiLocked = false
+
+    init() {
+        self.handler = Steward.shared.enter(Handler.self)
+        wireScores()
+    }
+
+    deinit {
+        deadlineTask?.cancel()
+    }
+
+    private func wireScores() {
+        handler.scoreStream
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] score in
+                self?.settle(score)
+            }
+            .store(in: &cancellables)
+    }
+    
+    private var cancellables = Set<AnyCancellable>()
+    private var deadlineTask: Task<Void, Never>?
+
+    func ignite() {
+        handler.ensureRung()
+        armDeadline()
+    }
+
+    func ingestCues(_ data: [String: Any]) {
+        Task {
+            handler.takeCues(data)
+            await handler.run()
+        }
+    }
+    
+    @Published var navigateToMain = false {
+        didSet {
+            if navigateToMain {
+                deadlineTask?.cancel()
+                uiLocked = true
+            }
+        }
+    }
+
+    private func settle(_ score: Score) {
+        guard !uiLocked else { return }
+
+        switch score {
+        case .stall:
+            break
+        case .reward:
+            showPermissionPrompt = true
+        case .qualify:
+            navigateToWeb = true
+        case .eliminate:
+            navigateToMain = true
+        }
+    }
+
+    private func armDeadline() {
+        deadlineTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 30_000_000_000)
+            guard let self = self else { return }
+            if self.handler.reportScratch() {
+                self.settle(.eliminate)
+            }
+        }
+    }
+    
+    func ingestMarks(_ data: [String: Any]) {
+        handler.takeMarks(data)
+    }
+
+    func skipConsent() {
+        showPermissionPrompt = false
+        handler.skipReward()
+    }
+    
+
+    func acceptConsent() {
+        handler.acceptReward {
+            self.showPermissionPrompt = false
+        }
+    }
+    
+
+    func dasdsad() {
+        handler.acceptReward {
+            self.showPermissionPrompt = false
+        }
+    }
+    
+    func networkConnectivityChanged(_ connected: Bool) {
+        if !connected {
+            showOfflineView = true
+            uiLocked = true
+        }
+    }
+    
+}
